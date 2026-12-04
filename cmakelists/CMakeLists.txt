@@ -9,8 +9,8 @@ project (lexilla VERSION ${PROJECT_VERSION})
 
 CPMAddPackage (
   NAME scintilla
-  VERSION 5.6.8
-  URL https://www.scintilla.org/scintilla568.zip
+  VERSION 5.7.0
+  URL https://www.scintilla.org/scintilla570.zip
   SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../scintilla"
   DOWNLOAD_ONLY YES
 )
@@ -171,6 +171,7 @@ set (LEXLIB
     ${PROJECT_SOURCE_DIR}/lexlib/LexerBase.cxx
     ${PROJECT_SOURCE_DIR}/lexlib/LexerModule.cxx
     ${PROJECT_SOURCE_DIR}/lexlib/LexerSimple.cxx
+    ${PROJECT_SOURCE_DIR}/lexlib/OptionSet.cxx
     ${PROJECT_SOURCE_DIR}/lexlib/PropSetSimple.cxx
     ${PROJECT_SOURCE_DIR}/lexlib/StyleContext.cxx
     ${PROJECT_SOURCE_DIR}/lexlib/InList.cxx
@@ -204,16 +205,9 @@ if(MSVC)
         -W4
     )
 
-    if(SUPPORT_XP)
-        add_definitions (-D_USING_V110_SDK71_)
-      if(PLATFORM MATCHES "x64")
-        set (SUBSYSTEM "-SUBSYSTEM:WINDOWS,5.02")
-      else()
-        set (SUBSYSTEM "-SUBSYSTEM:WINDOWS,5.01")
-      endif()
     # https://sourceforge.net/p/scintilla/bugs/2324
     # https://sourceforge.net/p/scintilla/feature-requests/1546
-    elseif(NOT ARM64 AND $ENV{WindowsSDKVersion} VERSION_GREATER_EQUAL "10.0.18362.0")
+    if(NOT ARM64 AND $ENV{WindowsSDKVersion} VERSION_GREATER_EQUAL "10.0.18362.0")
         message (STATUS "Enabling control-flow enforcement")
         message (STATUS "See: https://docs.microsoft.com/en-us/cpp/build/reference/cetcompat")
         set (CETCOMPAT "-CETCOMPAT")
